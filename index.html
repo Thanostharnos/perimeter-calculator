@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perimeter Calculator</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: #000;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            background: #111;
+            padding: 40px;
+            border-radius: 8px;
+            width: 350px;
+        }
+        
+        h1 {
+            color: #fff;
+            margin-bottom: 25px;
+            font-size: 24px;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px;
+            background: #222;
+            border: 1px solid #333;
+            border-radius: 4px;
+            color: #fff;
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #555;
+        }
+        
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #fff;
+            color: #000;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+        
+        button:hover {
+            background: #ddd;
+        }
+        
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #222;
+            border-radius: 4px;
+            color: #fff;
+            text-align: center;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Perimeter Calculator</h1>
+        
+        <input type="number" id="length" placeholder="Enter length">
+        
+        <input type="number" id="width" placeholder="Enter width">
+        
+        <button onclick="calculatePerimeter()">Calculate Perimeter</button>
+        
+        <div class="result" id="result"></div>
+    </div>
+
+    <script>
+        function calculatePerimeter() {
+            let length = document.getElementById("length").value;
+            let width = document.getElementById("width").value;
+            
+            let lengthNumber = Number(length);
+            let widthNumber = Number(width);
+            
+            if (length === "" || width === "") {
+                document.getElementById("result").innerHTML = "Please enter both values!";
+                return;
+            }
+            
+          
+            
+            let perimeter = 2 * (lengthNumber + widthNumber);
+            
+            document.getElementById("result").innerHTML = " The Perimeter = " + perimeter;
+        }
+    </script>
+</body>
+</html>
